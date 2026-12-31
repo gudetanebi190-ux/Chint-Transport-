@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHINT ጭነት | Ethiopia Transport</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fa;color:#172b45}
+header{background:#073b70;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+nav{background:#052d55;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px}
+select{padding:10px;border-radius:8px}
+.hero{background:#0b5ca8;color:white;padding:45px 20px;text-align:center}
+.hero h2{font-size:32px}
+button{background:#f4a900;color:#142d47;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:25px;margin-bottom:25px;border-radius:12px;box-shadow:0 3px 12px #ddd}
+h2{color:#075394}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:7px}
+label{font-weight:bold}
+.steps{line-height:2}
+footer{background:#073b70;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CHINT ጭነት</h1>
+<p>Ethiopia-wide Cargo Transport Platform</p>
+</header>
+
+<nav>
+<a href="#booking">Book Transport</a>
+<a href="#register">Register Truck</a>
+<a href="#how">How It Works</a>
+<a href="#contact">Contact</a>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+<option value="om">Afaan Oromo</option>
+</select>
+</nav>
+
+<section class="hero">
+<h2 id="heroTitle">Move your goods. Find your truck.</h2>
+<p id="heroText">Connect with medium and heavy-duty truck owners across Ethiopia.</p>
+<a href="#booking"><button id="heroButton">Request Transport</button></a>
+</section>
+
+<div class="container">
+
+<section class="card" id="booking">
+<h2>Request Cargo Transport</h2>
+<p>Tell us where your cargo is going. We will help connect you with a suitable truck.</p>
+<form id="bookingForm">
+<label>Full Name</label>
+<input name="name" required>
+<label>Phone Number</label>
+<input name="phone" type="tel" required>
+<label>Loading Location</label>
+<input name="loading" required>
+<label>Destination</label>
+<input name="destination" required>
+<label>Truck Type</label>
+<select name="truck">
+<option>Medium-duty truck</option>
+<option>Heavy-duty truck</option>
+<option>Other / advise me</option>
+</select>
+<label>Goods / Cargo Description</label>
+<textarea name="goods" required></textarea>
+<label>Preferred Transport Date</label>
+<input name="date" type="date">
+<label>Budget or Price Offer (ETB)</label>
+<input name="budget" type="number">
+<label>Additional Details</label>
+<textarea name="details"></textarea>
+<button type="submit">Send Request</button>
+</form>
+<p id="bookingMessage"></p>
+</section>
+
+<section class="card" id="register">
+<h2>Truck Owner Registration</h2>
+<form id="truckForm">
+<label>Owner / Company Name</label>
+<input name="owner" required>
+<label>Phone Number</label>
+<input name="phone" type="tel" required>
+<label>Truck Type</label>
+<select name="type">
+<option>Medium-duty truck</option>
+<option>Heavy-duty truck</option>
+</select>
+<label>Plate Number</label>
+<input name="plate" required>
+<label>Load Capacity (tons)</label>
+<input name="capacity" type="number" required>
+<label>Truck Current Location</label>
+<input name="location" required>
+<label>Preferred Routes / Service Areas</label>
+<textarea name="routes"></textarea>
+<button type="submit">Register Truck</button>
+</form>
+<p id="truckMessage"></p>
+</section>
+
+<section class="card" id="how">
+<h2>How Chint Works</h2>
+<div class="steps">
+<p>1. Customer submits a cargo transport request.</p>
+<p>2. Truck owners or Chint staff respond with availability.</p>
+<p>3. Customer and truck owner agree on price and service.</p>
+<p>4. Transport is arranged and commission is handled under platform terms.</p>
+</div>
+</section>
+
+<section class="card" id="contact">
+<h2>Contact & Platform Owner</h2>
+<p><b>Project Owner:</b> Gudeta Nebi</p>
+<p>Email: <a href="mailto:gudetanebi190@gmail.com">gudetanebi190@gmail.com</a></p>
+<p>Phone: <a href="tel:0906521324">0906521324</a></p>
+</section>
+
+</div>
+
+<footer>
+<h3>CHINT ጭነት</h3>
+<p>Ethiopia-wide Cargo Transport Connection Platform</p>
+<p>© Chint — Prototype</p>
+</footer>
+
+<script>
+function changeLanguage(){
+const lang=document.getElementById('language').value;
+const texts={
+en:["Move your goods. Find your truck.","Connect with medium and heavy-duty truck owners across Ethiopia.","Request Transport"],
+am:["እቃዎን ያጓጉዙ። የጭነት መኪናዎን ያግኙ።","በመላው ኢትዮጵያ ከመካከለኛና ከባድ የጭነት መኪና ባለቤቶች ጋር ያገናኛል።","የጭነት አገልግሎት ይጠይቁ"],
+om:["Meeshaa keessan geessaa. Konkolaataa keessan argadhaa.","Itoophiyaa keessatti abbootii konkolaataa fe’umsaa waliin wal qunnamsiisa.","Geejjiba gaafadhaa"]
+};
+document.getElementById('heroTitle').textContent=texts[lang][0];
+document.getElementById('heroText').textContent=texts[lang][1];
+document.getElementById('heroButton').textContent=texts[lang][2];
+}
+function saveForm(form,key,message){
+form.addEventListener('submit',function(e){
+e.preventDefault();
+let data=Object.fromEntries(new FormData(form));
+let records=JSON.parse(localStorage.getItem(key)||"[]");
+records.push(data);
+localStorage.setItem(key,JSON.stringify(records));
+document.getElementById(message).textContent="Saved on this device. This is a demo; Chint staff have not received it.";
+form.reset();
+});
+}
+saveForm(document.getElementById('bookingForm'),'chintBookings','bookingMessage');
+saveForm(document.getElementById('truckForm'),'chintTrucks','truckMessage');
+</script>
+
+</body>
+</html>
